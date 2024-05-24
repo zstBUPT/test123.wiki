@@ -1,41 +1,35 @@
 # Evolution of the approach
 
-You can include screenshots of precompetition results and animated gifs, to showcase the evolution of your agents.
+实验目标： 评估各个技术在Splendor游戏中的性能表现，包括搜索效率、决策质量和稳定性。
+实验步骤：
 
-## My First Agent - Approach Foo
-----
+（1）环境配置：
+搭建Splendor游戏环境，确保代理能够与游戏系统进行交互。
+设置游戏参数，如玩家数量、牌堆大小等，保证实验条件的一致性。
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+（2）基准测试：
+使用默认设置下的原始算法（如随机行动）作为基准，评估其在Splendor游戏中的性能。
+测试基准算法的搜索效率、平均得分和决策准确性，作为对比参考。
 
-### Demo
+（3）单技术实验：
+分别运行每种技术（盲搜索/启发式搜索、MCTS、DQN）的代理，并记录其性能表现。
+测试各个技术在不同游戏场景下的表现，包括不同玩家数量、不同牌堆大小等情况。
 
-![Demo 1](images/demo1.gif)
+（4）对比实验：
+将各个技术的性能指标进行对比分析，包括搜索时间、平均得分、胜率等。
+使用统计方法（如t检验、ANOVA分析等）对结果进行显著性分析，确保实验结果的可信度。
 
-#### Competition results: Games - 0-0-60 | Percentile - 0%
+（5）超参数调优：
+对于需要调节的超参数（如MCTS的模拟次数、DQN的学习率），进行参数搜索和调优。
+通过网格搜索、贝叶斯优化等方法，找到最优的超参数组合，提升算法性能。
 
-![Demo 1](images/standing1.png)
-
-#### Strategy summary
-
-| Pros | Cons |
-|-----------------|:-------------|
-| First body part | Second cell  |
-| Second line     | foo          |
-----
-## My Second Agent - Approach fOO
-----
-
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-### Demo
-
-![Demo 1](images/demo1.gif)
-
-#### Competition results: Games - 30-0-30 | Percentile - 50%
-
-![Demo 1](images/standing1.png)
-
-#### Strategy summary
+（6）稳定性测试：
+对每种技术进行长时间的稳定性测试，评估其在不同场景下的稳定性和可靠性。
+分析代理在长时间运行过程中的性能波动情况，确保其在实际应用中的可靠性。
+（7）实验结果评估：
+对比各个技术在不同指标下的表现，包括搜索效率、决策准确性、稳定性等。
+分析实验结果，找出各个技术的优势和劣势，为进一步优化和改进提供指导。
+结合实际应用需求，选择最适合的技术或技术组合，用于构建自主代理系统。
 
 | Pros | Cons |
 |-----------------|:-------------|
