@@ -1,20 +1,19 @@
 ## Challenges  
 
 ## Conclusions and Learnings
-技术性能对比：  
+Technical performance comparison:
 
-（1）MCTS相对于盲搜索/启发式搜索：MCTS在搜索效率和决策质量上均有显著提升，主要体现在更高的平均得分和相对较短的搜索时间。这是因为MCTS能够有效地探索状态空间，并通过模拟评估各种可能的行动，从而做出更为优化的决策。  
+(1) Compared with blind search/heuristic search: MCTS has significantly improved search efficiency and decision-making quality, mainly reflected in higher average scores and relatively shorter search time. This is because MCTS can effectively explore the state space and evaluate various possible actions through simulation to make more optimal decisions.  
 
-（2）DQN相对于MCTS：DQN在平均得分上略微领先于MCTS，但搜索时间较长。这表明DQN在探索和利用之间的平衡上可能更为灵活，能够更好地适应复杂的游戏环境。然而，DQN的长时间搜索可能导致性能波动较大。
-
-
-超参数调优影响分析：  
-
-（1）MCTS模拟次数：通过调整MCTS的模拟次数，发现在一定范围内增加模拟次数可以提升平均得分，但当模拟次数过大时，搜索时间可能会显著增加，性能提升逐渐减缓。  
-
-（2）DQN学习率：合适的学习率可以帮助DQN快速收敛到稳定的策略，提高平均得分。然而，学习率过大可能导致训练不稳定，过拟合等问题，因此需要进行适当调节。  
+(2) DQN relative to MCTS: DQN is slightly ahead of MCTS in average score, but the search time is longer. This indicates that DQN may be more flexible in the balance between exploration and exploitation and can better adapt to complex game environments. However, long searches of DQN may cause large performance fluctuations.
 
 
-稳定性分析：  
+Analysis of the impact of hyperparameter tuning:
 
-在稳定性测试中发现，MCTS和DQN表现相对较稳定，波动较小，说明它们对不同的游戏场景和状态变化具有较好的适应性。而盲搜索/启发式搜索在某些场景下表现不稳定，可能受到启发式函数设计不足或搜索策略限制等影响。
+(1) Number of simulations of MCTS: By adjusting the number of simulations of MCTS, it is found that increasing the number of simulations within a certain range can improve the average score. However, when the number of simulations is too large, the search time may increase significantly and the performance improvement gradually slows down.  
+
+(2) DQN learning rate: An appropriate learning rate can help DQN quickly converge to a stable strategy and improve the average score. However, too large a learning rate may lead to unstable training, overfitting and other problems, so appropriate adjustments are required.
+
+Stability analysis:
+
+In the stability test, it was found that MCTS and DQN performed relatively stably with small fluctuations, indicating that they have good adaptability to different game scenarios and state changes. However, blind search/heuristic search performs unstable in certain scenarios, which may be affected by insufficient heuristic function design or search strategy limitations.
