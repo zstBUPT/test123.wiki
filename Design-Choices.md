@@ -1,14 +1,6 @@
 # Design Choices
 
-summary of your design choices
+
+The team selected the following three techniques to accomplish the task: Blind Search Algorithms.Monte Carlo Tree Search.Reinforcement Learning
 
 
-## General Comments
-
-_General comments about the project goes here_
-
-## Comments per topic
-
-## Offense
-
-## Defense
