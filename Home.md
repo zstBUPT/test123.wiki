@@ -1,7 +1,7 @@
 # UoM COMP90054 Contest Project
 
 This Wiki can be used as external documentation to the project.
-1. [Home and Introduction]()
+1. [Home and Introduction](Home)
 2. [Design Choices (Offense/Defense)](Design-Choices)
 
     2.1 [Approach One](AI-Method-1)
