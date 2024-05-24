@@ -2,108 +2,107 @@
 ——
 
 # Justification Technique Selected
-问题建模：将Splendor游戏建模为一个决策树问题，其中每个节点代表一个游戏状态，边代表一个动作。通过模拟未来的游戏状态来评估当前的决策。MCTS结合UCB和启发式方法，能够在复杂状态空间中高效搜索并做出高质量的决策，适用于Splendor这种复杂游戏。    
+Problem modeling: Model the Splendor game as a decision tree problem, where each node represents a game state and the edge represents an action. Evaluate current decisions by simulating future game states. MCTS combines UCB and heuristic methods to efficiently search and make high-quality decisions in complex state spaces, making it suitable for complex games like Splendor.    
 
-1.上置信界（UCB）：  
+1. Upper confidence bound (UCB):
 
-设计决策：使用UCB算法在选择阶段平衡探索和利用，确保既能探索新的动作，又能利用已有的高价值动作。  
+Design decision: Use the UCB algorithm to balance exploration and utilization in the selection phase to ensure that new actions can be explored while existing high-value actions can be utilized.  
 
-实现细节：对于每个动作，计算其上置信界值，并选择值最大的动作进行扩展。上置信界值基于该动作的估计价值和选择次数计算。  
+Implementation details: For each action, calculate the upper confidence bound value and select the action with the largest value for expansion. The upper confidence bound is calculated based on the estimated value of the action and the number of choices.
 
-2.MCTS算法：  
+2.MCTS algorithm:
 
-设计决策：通过构建搜索树并进行选择、扩展、模拟和回溯四个步骤来优化决策。  
+Design decisions: Optimize decisions by building a search tree and performing the four steps of selection, expansion, simulation, and backtracking.  
 
-实现细节：在选择阶段使用UCB算法选择节点，扩展阶段生成新的后继节点，模拟阶段随机模拟未来的游戏状态并计算结果，回溯阶段更新节点的值和访问次数。  
+Implementation details: In the selection phase, the UCB algorithm is used to select nodes, in the expansion phase, new successor nodes are generated, in the simulation phase, the future game state is randomly simulated and the results are calculated, and in the backtracking phase, the value and number of visits of the node are updated.  
 
-3.启发式方法：  
+3. Heuristic methods:
 
-设计决策：在无法完全探索状态空间时，利用启发式方法评估动作优劣，提供额外的决策指导。  
+Design decision-making: When the state space cannot be fully explored, heuristic methods are used to evaluate the pros and cons of actions and provide additional decision-making guidance.  
 
-实现细节：设计启发函数评估不同动作的优劣，并在模拟和选择阶段使用该函数提高决策质量。    
+Implementation details: Design a heuristic function to evaluate the merits of different actions and use this function during the simulation and selection phases to improve decision quality.   
 
 
 
 # Advantages & Disadvantages 
-——优势  
+--Advantage  
 
-（1）平衡探索与利用：  
+(1) Balance exploration and utilization:
 
-MCTS通过UCB算法平衡探索新动作和利用已有高价值动作，能够有效探索大的状态空间。  
+MCTS balances exploring new actions and utilizing existing high-value actions through the UCB algorithm, and can effectively explore large state spaces.  
 
-（2）渐进最优性：  
+(2) Asymptotic optimality:
 
-随着模拟次数增加，MCTS的决策质量会逐步提高，理论上能够收敛到最优策略。  
+As the number of simulations increases, the decision-making quality of MCTS will gradually improve, and theoretically it can converge to the optimal strategy.  
 
-（3）无需完备的模型：  
+(3) No complete model is required:
 
-MCTS可以在不完全了解状态转移模型的情况下进行搜索，适用于复杂和不确定性高的环境。   
+MCTS can search without fully understanding the state transition model, and is suitable for complex and high-uncertainty environments.   
 
 
-——劣势：  
+——Disadvantages:
 
-（1）计算资源消耗大：  
+(1) Computing resource consumption is large:
 
-MCTS需要进行大量模拟，计算资源消耗较大，特别是在实时性要求高的应用中。  
+MCTS requires a large number of simulations and consumes large computing resources, especially in applications with high real-time requirements.  
 
-（2）性能依赖于模拟次数：  
+(2) Performance depends on the number of simulations:
 
-MCTS的性能依赖于模拟次数，较少的模拟次数可能导致次优决策。  
+The performance of MCTS depends on the number of simulations, and a smaller number of simulations may lead to suboptimal decisions.  
 
-（3）实现复杂：  
+(3) Complex implementation:
 
-实现MCTS算法及其优化（如UCB、启发式方法）相对复杂，代码量大且调试困难。   
+Implementing the MCTS algorithm and its optimization (such as UCB, heuristic methods) is relatively complex, requires a large amount of code, and is difficult to debug.
 
 
 
 # Solved Challanges
 
-（1）挑战1：状态信息转化  
+(1) Challenge 1: Status information transformation
 
-问题：如何将Splendor游戏的状态信息转化为可计算的数据格式是一个初始挑战。  
+Problem: How to convert the state information of the Splendor game into a computable data format is an initial challenge.  
 
-解决方案：通过详细阅读Splendor系统的相关代码，梳理游戏状态的各类信息格式，并编写相应的函数，将这些信息组织成易于调用和读取的数据格式。  
+Solution: Read the relevant code of the Splendor system in detail, sort out the various information formats of the game state, and write corresponding functions to organize this information into a data format that is easy to call and read.  
 
-分析：这个过程需要对游戏系统有深入理解，但通过将状态信息有效转化，为后续算法的实现和优化提供了基础，确保了算法能够正确处理和评估游戏状态。  
+Analysis: This process requires an in-depth understanding of the game system, but by effectively transforming state information, it provides a basis for the implementation and optimization of subsequent algorithms, ensuring that the algorithm can correctly process and evaluate the game state.  
 
-（2）挑战2：搜索算法选择  
+(2) Challenge 2: Search algorithm selection
 
-问题：原计划使用深度Q学习网络，但由于Splendor系统代码复杂，难以构建自动运行多次训练环境，最终选择了MCTS。  
+Problem: The original plan was to use the deep Q learning network, but due to the complexity of the Splendor system code, it was difficult to build an automatic multiple-run training environment, so MCTS was finally chosen.  
 
-解决方案：选择MCTS主要因为对其数学原理更为熟悉，并且MCTS不需要大量预训练数据，适合在复杂环境下直接应用。尽管MCTS代码编写也需时间，但相对深度Q学习更为简洁和直接。  
+Solution: MCTS was chosen mainly because it is more familiar with its mathematical principles, and MCTS does not require a large amount of pre-training data and is suitable for direct application in complex environments. Although MCTS code takes time to write, it is more concise and direct than deep Q learning.  
 
-分析：通过选择MCTS，避开了深度Q学习在环境构建和大量数据需求上的困难，利用MCTS在不确定环境中的高效搜索特性，确保了代理能够在复杂状态空间中做出合理决策。  
+Analysis: By choosing MCTS, we avoid the difficulties of deep Q learning in environment construction and large data requirements, and use the efficient search characteristics of MCTS in uncertain environments to ensure that the agent can make reasonable decisions in complex state spaces. 
 
 
 # Future improvements
 
-（1）改进建议1：增强型UCB算法  
+(1) Improvement suggestion 1: Enhanced UCB algorithm
 
-改进内容：探索使用其他增强型UCB算法，如UCB-tuned或Bayesian UCB，提高节点选择的准确性。  
+Improvement content: Explore the use of other enhanced UCB algorithms, such as UCB-tuned or Bayesian UCB, to improve the accuracy of node selection.  
 
-实施计划：  
+Implementation Plan:  
 
-算法研究：深入研究不同的UCB变体算法，理解其理论基础和适用场景。  
+Algorithm research: In-depth study of different UCB variant algorithms to understand their theoretical basis and applicable scenarios.  
 
-代码实现：在现有MCTS框架中实现这些增强型UCB算法，并进行参数调优。  
+Code implementation: Implement these enhanced UCB algorithms in the existing MCTS framework and perform parameter tuning.  
 
-性能评估：通过多次模拟对比各个UCB算法的表现，选择最优的UCB变体。  
+Performance evaluation: Compare the performance of each UCB algorithm through multiple simulations and select the optimal UCB variant.  
 
-可行性：增强型UCB算法能够更精确地平衡探索与利用，提高MCTS的整体性能。  
+Feasibility: The enhanced UCB algorithm can more accurately balance exploration and utilization, improving the overall performance of MCTS.  
 
-（2）改进建议2：并行化MCTS
-改进内容：将MCTS算法并行化，提高搜索效率和模拟次数。  
+(2) Improvement suggestion 2: Parallelize MCTS
+Improvement content: Parallelize the MCTS algorithm to improve search efficiency and simulation times.  
 
-实施计划：  
+Implementation Plan:  
 
-并行框架选择：选择合适的并行计算框架，如多线程或GPU并行计算。  
+Parallel framework selection: Choose an appropriate parallel computing framework, such as multi-threading or GPU parallel computing.  
 
-代码改写：重构MCTS代码，使其支持并行模拟和节点扩展。  
+Code rewriting: Refactor the MCTS code to support parallel simulation and node expansion.  
 
-同步机制：设计高效的同步机制，确保并行计算过程中数据的一致性和可靠性。  
+Synchronization mechanism: Design an efficient synchronization mechanism to ensure the consistency and reliability of data during parallel computing.  
 
-性能优化：针对并行实现进行优化，最大化利用计算资源。  
+Performance optimization: Optimize for parallel implementation and maximize the use of computing resources.  
 
-可行性：并行化MCTS能够显著提高模拟次数和搜索速度，从而提升决策质量。  
-
+Feasibility: Parallelizing MCTS can significantly increase the number of simulations and search speed, thereby improving the quality of decision-making.
 
