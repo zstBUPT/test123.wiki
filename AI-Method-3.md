@@ -2,110 +2,110 @@
 ——
 
 # Justification Technique Selected
-问题建模：将Splendor游戏建模为一个马尔可夫决策过程（MDP），其中状态表示游戏的当前局面，动作表示玩家可以采取的操作，奖励表示游戏的即时得分，目标是学习一个策略使得累积奖励最大。DQN通过深度学习方法处理高维状态空间，能够自动提取特征并学习最优策略，适用于复杂的游戏环境。经验回放和探索策略的设计进一步增强了训练效果和决策质量。    
+Problem modeling: Model the Splendor game as a Markov decision process (MDP), where the state represents the current situation of the game, the actions represent the actions that the player can take, the reward represents the immediate score of the game, and the goal is to learn a strategy that makes accumulation The biggest reward. DQN processes high-dimensional state spaces through deep learning methods, can automatically extract features and learn optimal strategies, and is suitable for complex game environments. The design of experience replay and exploration strategies further enhances training effects and decision-making quality.    
 
-实现设计：  
+Implement the design:
 
-1.深度神经网络：  
+1. Deep neural network:
 
-设计决策：构建深度Q网络（DQN）来估计每个状态-动作对的价值（Q值）。  
+Design decision: Build a deep Q network (DQN) to estimate the value (Q-value) of each state-action pair.  
 
-实现细节：设计一个输入为游戏状态，输出为所有可能动作的Q值的神经网络，并使用经验回放机制进行训练。  
+Implementation details: Design a neural network whose input is the game state and whose output is the Q value of all possible actions, and use the experience replay mechanism for training.
 
-2.经验回放：  
+2. Experience playback:
 
-设计决策：使用经验回放机制存储代理的经历，并在训练时从中随机抽取小批量数据，打破数据相关性，提高训练效果。  
+Design decision: Use the experience replay mechanism to store the agent's experience, and randomly extract small batches of data from it during training to break data correlation and improve training effects.  
 
-实现细节：维护一个固定大小的经验池，每次行动后将当前经历（状态、动作、奖励、下一个状态）存入池中，训练时随机抽取一批经历进行网络更新。  
+Implementation details: Maintain a fixed-size experience pool. After each action, the current experience (state, action, reward, next state) is stored in the pool. During training, a batch of experiences are randomly selected for network update.  
 
-3.探索策略：  
+3. Explore strategies:
 
-设计决策：采用ε-贪心策略，在训练过程中平衡探索和利用，即以一定概率随机选择动作（探索），其余时间选择Q值最高的动作（利用）。  
+Design decision: Use the ε-greedy strategy to balance exploration and utilization during the training process, that is, randomly select actions (exploration) with a certain probability, and select the action with the highest Q value (exploitation) the rest of the time.  
 
-实现细节：逐步减少ε值，从而在初期更多探索，后期更多利用学习到的知识。  
+Implementation details: Gradually reduce the ε value, so as to explore more in the early stage and make more use of learned knowledge in the later stage.
 
 
 # Advantages & Disadvantages 
-——优势：  
+--Advantage:  
 
-（1）自动特征提取：  
+(1) Automatic feature extraction:
 
-深度Q学习能够自动从高维输入中提取特征，适用于复杂状态空间。  
+Deep Q-learning can automatically extract features from high-dimensional inputs and is suitable for complex state spaces.  
 
-（2）在线学习能力：  
+(2) Online learning ability:
 
-代理可以通过持续学习不断改进策略，适应环境变化。  
+Agents can continuously improve their strategies and adapt to changes in the environment through continuous learning.  
 
-（3）高性能潜力：  
+(3) High performance potential:
 
-DQN通过经验回放和目标网络等技术，能够有效稳定训练过程，具有高性能潜力。  
+DQN can effectively stabilize the training process through technologies such as experience replay and target network, and has high performance potential.  
 
-——劣势：  
+——Disadvantages:
 
-（1）训练复杂且耗时：  
+(1) Training is complex and time-consuming:
 
-DQN的训练过程复杂且耗时，需要大量的计算资源和时间来训练深度神经网络。  
+The training process of DQN is complex and time-consuming, requiring a large amount of computing resources and time to train deep neural networks.  
 
-（2）探索与利用平衡困难：  
+(2) Difficulty in balancing exploration and utilization:
 
-如何平衡探索新动作和利用已有知识是一个挑战，ε-贪心策略可能需要频繁调整。  
+How to balance exploring new actions and leveraging existing knowledge is a challenge, and the ε-greedy strategy may require frequent adjustments.  
 
-（3）依赖大量数据：  
+(3) Rely on a large amount of data:
 
-DQN需要大量的训练数据来学习有效的策略，在数据不足时可能表现不佳。  
+DQN requires a large amount of training data to learn effective policies and may perform poorly when there is insufficient data.  
 
-（4）过拟合风险：  
+(4) Overfitting risk:
 
-在训练过程中，如果没有足够的多样化数据，DQN可能会过拟合训练数据，导致在实际环境中表现不稳定。  
+During the training process, if there is not enough diverse data, DQN may overfit the training data, resulting in unstable performance in the actual environment.
 
 
 
 # Solved Challanges
-（1）挑战1：环境构建复杂  
+(1) Challenge 1: Complex environment construction
 
-问题：Splendor系统的复杂性使得构建和运行强化学习环境变得困难，需要提取必要代码自动运行多次训练。  
+Problem: The complexity of the Splendor system makes it difficult to build and run a reinforcement learning environment, requiring the necessary code to be extracted to automatically run multiple trainings.  
 
-解决方案：通过详细分析Splendor系统代码，提取必要的环境交互接口，并构建模拟环境，确保深度Q学习算法能够在该环境中自动运行和训练。  
+Solution: Through detailed analysis of the Splendor system code, extract the necessary environment interaction interfaces, and build a simulation environment to ensure that the deep Q learning algorithm can automatically run and train in this environment.  
 
-分析：尽管初期环境构建耗时较长，但一旦构建完成，后续的训练过程能够自动化运行，为DQN的训练和优化提供了坚实基础。  
+Analysis: Although the initial environment construction takes a long time, once the construction is completed, the subsequent training process can be run automatically, providing a solid foundation for DQN training and optimization.  
 
-（2）挑战2：收敛速度慢  
+(2) Challenge 2: Slow convergence speed
 
-问题：深度Q学习网络的训练收敛速度较慢，可能需要长时间训练才能达到满意效果。  
+Problem: The training convergence speed of deep Q-learning network is slow, and it may take a long time to train to achieve satisfactory results.  
 
-解决方案：通过调节学习率、批量大小等超参数，优化训练过程。同时引入经验回放和目标网络机制，稳定训练过程，避免过度拟合。  
+Solution: Optimize the training process by adjusting hyperparameters such as learning rate and batch size. At the same time, experience replay and target network mechanisms are introduced to stabilize the training process and avoid overfitting.  
 
-分析：这些优化措施显著提高了训练效率和模型稳定性，确保DQN能够在合理时间内收敛并学到有效策略。同时，经验回放机制打破了数据相关性，进一步提升了训练效果。    
+Analysis: These optimization measures significantly improve training efficiency and model stability, ensuring that DQN can converge and learn effective strategies within a reasonable time. At the same time, the experience replay mechanism breaks the data correlation and further improves the training effect. 
 
 
 
 # Future improvements
-（1）改进建议1：双DQN  
+(1) Improvement suggestion 1: Double DQN
 
-改进内容：引入双DQN算法，通过使用两个Q网络减少过估计偏差，稳定训练过程。  
+Improvement content: The double DQN algorithm is introduced to reduce overestimation bias and stabilize the training process by using two Q networks.  
 
-算法研究：深入学习双DQN算法的原理和实现细节。  
+Algorithm research: In-depth study of the principles and implementation details of the double DQN algorithm.  
 
-模型构建：在现有DQN框架中添加一个目标网络，并定期更新目标网络的参数。  
+Model building: Add a target network to the existing DQN framework and regularly update the parameters of the target network.  
 
-代码实现：实现双DQN的训练和更新机制，并进行超参数调优。  
+Code implementation: Implement the training and update mechanism of dual DQN, and perform hyperparameter tuning.  
 
-实验验证：通过实验验证双DQN的效果，比较其与原始DQN的性能差异。  
+Experimental verification: Verify the effect of double DQN through experiments and compare its performance difference with the original DQN.  
 
-可行性：双DQN在理论和实践上已被证明能有效减少过估计偏差，提升训练效果。  
+Feasibility: Double DQN has been proven in theory and practice to effectively reduce overestimation bias and improve training effects.  
 
-（2）改进建议2：优先经验回放  
+(2) Improvement suggestion 2: Prioritize experience playback
 
-改进内容：使用优先经验回放机制，优先选择高TD误差的经验进行训练，提高学习效率。  
+Improvement content: Use the priority experience playback mechanism to prioritize experiences with high TD errors for training to improve learning efficiency.  
 
-算法研究：研究优先经验回放的理论基础和实现方法。  
+Algorithm research: Study the theoretical basis and implementation methods of priority experience playback.  
 
-数据结构设计：设计支持优先级调度的数据结构，如优先级队列。  
+Data structure design: Design data structures that support priority scheduling, such as priority queues.  
 
-代码实现：在现有经验回放机制中引入优先级调度，并调整采样和更新策略。  
+Code implementation: Introduce priority scheduling into the existing experience playback mechanism, and adjust the sampling and update strategies.  
 
-实验验证：通过实验评估优先经验回放对训练速度和效果的影响，调整相关参数。  
+Experimental verification: Evaluate through experiments the impact of priority experience replay on training speed and effect, and adjust relevant parameters.  
 
-可行性：优先经验回放已被广泛应用于深度强化学习中，能够显著提高学习效率和性能。   
+Feasibility: Prioritized experience replay has been widely used in deep reinforcement learning, which can significantly improve learning efficiency and performance. 
 
 
