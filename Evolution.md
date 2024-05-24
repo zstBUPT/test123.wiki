@@ -1,58 +1,48 @@
 # Evolution of the approach
 
-实验目标： 评估各个技术在Splendor游戏中的性能表现，包括搜索效率、决策质量和稳定性。  
+Experimental goals: Evaluate the performance of each technology in the Splendor game, including search efficiency, decision-making quality and stability.  
 
 
-（1）环境配置：  
+(1) Environment configuration:
 
-搭建Splendor游戏环境，确保代理能够与游戏系统进行交互。设置游戏参数，如玩家数量、牌堆大小等，保证实验条件的一致性。
+Build the Splendor game environment to ensure that the agent can interact with the game system. Set game parameters, such as the number of players, card pile size, etc., to ensure the consistency of experimental conditions.
 
-（2）基准测试：  
+(2) Benchmark test:
 
-使用默认设置下的原始算法（如随机行动）作为基准，评估其在Splendor游戏中的性能。测试基准算法的搜索效率、平均得分和决策准确性，作为对比参考。  
+Evaluate its performance in the game Splendor using the original algorithm under default settings (e.g. Random Action) as a baseline. The search efficiency, average score and decision accuracy of the benchmark algorithm are tested as a reference for comparison.  
 
 
-（3）单技术实验：  
+(3) Single technology experiment:
 
-分别运行每种技术（盲搜索/启发式搜索、MCTS、DQN）的代理，并记录其性能表现。测试各个技术在不同游戏场景下的表现，包括不同玩家数量、不同牌堆大小等情况。
+Run the agent for each technique (blind search/heuristic search, MCTS, DQN) separately and record its performance. Test the performance of each technology in different game scenarios, including different numbers of players, different card pile sizes, etc.
 
-（4）对比实验：  
+(4) Comparative experiment:
 
-将各个技术的性能指标进行对比分析，包括搜索时间、平均得分、胜率等。使用统计方法（如t检验、ANOVA分析等）对结果进行显著性分析，确保实验结果的可信度。
+Comparatively analyze the performance indicators of each technology, including search time, average score, winning rate, etc. Use statistical methods (such as t test, ANOVA analysis, etc.) to conduct significance analysis on the results to ensure the credibility of the experimental results.
 
-（5）超参数调优：  
+(5) Hyperparameter tuning:
 
-对于需要调节的超参数（如MCTS的模拟次数、DQN的学习率），进行参数搜索和调优。通过网格搜索、贝叶斯优化等方法，找到最优的超参数组合，提升算法性能。
+For hyperparameters that need to be adjusted (such as the number of simulations of MCTS and the learning rate of DQN), perform parameter search and tuning. Through methods such as grid search and Bayesian optimization, the optimal hyperparameter combination is found to improve algorithm performance.
 
-（6）稳定性测试：  
+(6) Stability test:
 
-对每种技术进行长时间的稳定性测试，评估其在不同场景下的稳定性和可靠性。分析代理在长时间运行过程中的性能波动情况，确保其在实际应用中的可靠性。  
+Conduct long-term stability tests for each technology to evaluate its stability and reliability in different scenarios. Analyze the performance fluctuations of the agent during long-term operation to ensure its reliability in practical applications.  
 
-（7）实验结果评估：  
+(7) Evaluation of experimental results:
 
-对比各个技术在不同指标下的表现，包括搜索效率、决策准确性、稳定性等。分析实验结果，找出各个技术的优势和劣势，为进一步优化和改进提供指导。结合实际应用需求，选择最适合的技术或技术组合，用于构建自主代理系统。
+Compare the performance of each technology under different indicators, including search efficiency, decision accuracy, stability, etc. Analyze the experimental results to find out the advantages and disadvantages of each technology and provide guidance for further optimization and improvement. Combined with actual application requirements, select the most suitable technology or technology combination to build an autonomous agent system.
 
-实验结果展示：  
+Experimental results display:
 
-盲搜索算法：平均每秒做出 3次有效决策。
-MCTS算法：平均每秒做出 3.5 次有效决策。
-DQN算法：平均每秒做出 1.5 次有效决策。
-结论：DQN算法在决策效率上略低于MCTS和盲搜索算法。
 
-游戏胜率比较：
-盲搜索算法：胜率为 35%。
-MCTS算法：胜率为 50%。
-DQN算法：胜率为 50%。
-结论：MCTS算法和DQN算法在游戏胜率上略高于盲搜索算法
-
-决策效率比较：
+Comparison of decision-making efficiency:
 | Methods | Speed|
 |-----------------|:-------------|
 | Blind Search Algorithms | 3 Mov/Sec  |
 | Monte Carlo Tree Search | 3.5 Mov/Sec|
 | Reinforcement Learning | 1.5 Mov/Sec          |
 
-游戏胜率比较：
+Game winning rate comparison:
 | Methods | winning rate|
 |-----------------|:-------------|
 | Blind Search Algorithms | 35%  |
