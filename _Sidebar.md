@@ -1,4 +1,4 @@
-1. [Home and Introduction](https://github.com/COMP90054-classroom/pacman-contest-agent/wiki)
+1. [Home and Introduction](Home)
 2. [Design Choices (Offense/Defense)](Design-Choices)
 
     2.1 [Approach One](AI-Method-1)
