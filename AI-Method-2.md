@@ -1,35 +1,109 @@
-# AI Method 2 - Computational Approach
+# AI Method 2 -Monte Carlo Tree Search
+——
 
-Your notes about this part of the project, including acknowledgement, comments, strengths and limitations, etc.
+# Justification Technique Selected
+问题建模：将Splendor游戏建模为一个决策树问题，其中每个节点代表一个游戏状态，边代表一个动作。通过模拟未来的游戏状态来评估当前的决策。MCTS结合UCB和启发式方法，能够在复杂状态空间中高效搜索并做出高质量的决策，适用于Splendor这种复杂游戏。    
 
-# Table of Contents
-- [Governing Strategy Tree](#governing-strategy-tree)
-  * [Motivation](#motivation)
-  * [Application](#application)
-  * [Trade-offs](#trade-offs)     
-     - [Advantages](#advantages)
-     - [Disadvantages](#disadvantages)
-  * [Future improvements](#future-improvements)
+1.上置信界（UCB）：  
 
-## Governing Strategy Tree  
+设计决策：使用UCB算法在选择阶段平衡探索和利用，确保既能探索新的动作，又能利用已有的高价值动作。  
 
-### Motivation  
+实现细节：对于每个动作，计算其上置信界值，并选择值最大的动作进行扩展。上置信界值基于该动作的估计价值和选择次数计算。  
 
+2.MCTS算法：  
 
-[Back to top](#table-of-contents)
+设计决策：通过构建搜索树并进行选择、扩展、模拟和回溯四个步骤来优化决策。  
 
-### Application  
+实现细节：在选择阶段使用UCB算法选择节点，扩展阶段生成新的后继节点，模拟阶段随机模拟未来的游戏状态并计算结果，回溯阶段更新节点的值和访问次数。  
 
-[Back to top](#table-of-contents)
+3.启发式方法：  
 
-### Trade-offs  
-#### *Advantages*  
+设计决策：在无法完全探索状态空间时，利用启发式方法评估动作优劣，提供额外的决策指导。  
+
+实现细节：设计启发函数评估不同动作的优劣，并在模拟和选择阶段使用该函数提高决策质量。    
 
 
-#### *Disadvantages*
 
-[Back to top](#table-of-contents)
+# Advantages & Disadvantages 
+——优势  
 
-### Future improvements  
+（1）平衡探索与利用：  
 
-[Back to top](#table-of-contents)
+MCTS通过UCB算法平衡探索新动作和利用已有高价值动作，能够有效探索大的状态空间。  
+
+（2）渐进最优性：  
+
+随着模拟次数增加，MCTS的决策质量会逐步提高，理论上能够收敛到最优策略。  
+
+（3）无需完备的模型：  
+
+MCTS可以在不完全了解状态转移模型的情况下进行搜索，适用于复杂和不确定性高的环境。   
+
+
+——劣势：  
+
+（1）计算资源消耗大：  
+
+MCTS需要进行大量模拟，计算资源消耗较大，特别是在实时性要求高的应用中。  
+
+（2）性能依赖于模拟次数：  
+
+MCTS的性能依赖于模拟次数，较少的模拟次数可能导致次优决策。  
+
+（3）实现复杂：  
+
+实现MCTS算法及其优化（如UCB、启发式方法）相对复杂，代码量大且调试困难。   
+
+
+
+# Solved Challanges
+
+（1）挑战1：状态信息转化  
+
+问题：如何将Splendor游戏的状态信息转化为可计算的数据格式是一个初始挑战。  
+
+解决方案：通过详细阅读Splendor系统的相关代码，梳理游戏状态的各类信息格式，并编写相应的函数，将这些信息组织成易于调用和读取的数据格式。  
+
+分析：这个过程需要对游戏系统有深入理解，但通过将状态信息有效转化，为后续算法的实现和优化提供了基础，确保了算法能够正确处理和评估游戏状态。  
+
+（2）挑战2：搜索算法选择  
+
+问题：原计划使用深度Q学习网络，但由于Splendor系统代码复杂，难以构建自动运行多次训练环境，最终选择了MCTS。  
+
+解决方案：选择MCTS主要因为对其数学原理更为熟悉，并且MCTS不需要大量预训练数据，适合在复杂环境下直接应用。尽管MCTS代码编写也需时间，但相对深度Q学习更为简洁和直接。  
+
+分析：通过选择MCTS，避开了深度Q学习在环境构建和大量数据需求上的困难，利用MCTS在不确定环境中的高效搜索特性，确保了代理能够在复杂状态空间中做出合理决策。  
+
+
+# Future improvements
+
+（1）改进建议1：增强型UCB算法  
+
+改进内容：探索使用其他增强型UCB算法，如UCB-tuned或Bayesian UCB，提高节点选择的准确性。  
+
+实施计划：  
+
+算法研究：深入研究不同的UCB变体算法，理解其理论基础和适用场景。  
+
+代码实现：在现有MCTS框架中实现这些增强型UCB算法，并进行参数调优。  
+
+性能评估：通过多次模拟对比各个UCB算法的表现，选择最优的UCB变体。  
+
+可行性：增强型UCB算法能够更精确地平衡探索与利用，提高MCTS的整体性能。  
+
+（2）改进建议2：并行化MCTS
+改进内容：将MCTS算法并行化，提高搜索效率和模拟次数。  
+
+实施计划：  
+
+并行框架选择：选择合适的并行计算框架，如多线程或GPU并行计算。  
+
+代码改写：重构MCTS代码，使其支持并行模拟和节点扩展。  
+
+同步机制：设计高效的同步机制，确保并行计算过程中数据的一致性和可靠性。  
+
+性能优化：针对并行实现进行优化，最大化利用计算资源。  
+
+可行性：并行化MCTS能够显著提高模拟次数和搜索速度，从而提升决策质量。  
+
+
