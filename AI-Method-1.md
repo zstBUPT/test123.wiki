@@ -1,6 +1,7 @@
-# AI Method 1 - Computational Approach
+# AI Method 1 -Blind or Heuristic Search Algorithms
+——
 
-#Justification Technique Selected
+# Justification Technique Selected
 盲搜索或启发式搜索算法
 选择者：A
 问题建模：将Splendor游戏建模为一个搜索问题，其中每个节点代表一个游戏状态，边代表一个动作。目标是通过搜索找到最优的动作序列，使得最终得分最高。以下这些设计决策和实现细节能够有效地在复杂的状态空间中找到较优的解，确保代理能够在合理的时间内做出决策。
@@ -14,7 +15,7 @@
 设计决策：设计启发函数评估不同状态的优劣，从而指导搜索方向，提高搜索效率。
 实现细节：根据游戏状态中的资源分布、玩家位置等因素，设计启发函数并在搜索过程中使用该函数对节点进行评估和排序。
 
-#Advantages & Disadvantages 
+# Advantages & Disadvantages 
 1.盲搜索或启发式搜索算法
 选择者：成员A
 ——优势
