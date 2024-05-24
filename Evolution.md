@@ -32,7 +32,29 @@
 
 对比各个技术在不同指标下的表现，包括搜索效率、决策准确性、稳定性等。分析实验结果，找出各个技术的优势和劣势，为进一步优化和改进提供指导。结合实际应用需求，选择最适合的技术或技术组合，用于构建自主代理系统。
 
-| Pros | Cons |
+实验结果展示：  
+
+盲搜索算法：平均每秒做出 3次有效决策。
+MCTS算法：平均每秒做出 3.5 次有效决策。
+DQN算法：平均每秒做出 1.5 次有效决策。
+结论：DQN算法在决策效率上略低于MCTS和盲搜索算法。
+
+游戏胜率比较：
+盲搜索算法：胜率为 35%。
+MCTS算法：胜率为 50%。
+DQN算法：胜率为 50%。
+结论：MCTS算法和DQN算法在游戏胜率上略高于盲搜索算法
+
+决策效率比较：
+| Methods | Speed|
 |-----------------|:-------------|
-| First body part | Second cell  |
-| Second line     | foo          |
+| Blind Search Algorithms | 3 Mov/Sec  |
+| Monte Carlo Tree Search | 3.5 Mov/Sec|
+| Reinforcement Learning | 1.5 Mov/Sec          |
+
+游戏胜率比较：
+| Methods | winning rate|
+|-----------------|:-------------|
+| Blind Search Algorithms | 35%  |
+| Monte Carlo Tree Search | 50%|
+| Reinforcement Learning | 50%         |
