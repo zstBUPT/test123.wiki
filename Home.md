@@ -13,18 +13,19 @@ This Wiki can be used as external documentation to the project.
 4. [Conclusions and Reflections](Conclusions-and-Reflections)
 
 
-:这个github仓库包含了我们在完成[COMP90054 AI Planning for Autonomy](https://handbook.unimelb.edu.au/subjects/comp90054)课程的代码文件，设计三种agent来解决Splendor游戏。
+This github repository contains the code files we completed the [COMP90054 AI Planning for Autonomy] (https://handbook.unimelb.edu.au/subjects/comp90054) course, designing three agents to solve the Splendor game。
 
-Splendor游戏涉及复杂的决策和策略，要求玩家在有限的资源下进行最优的卡片购买和宝石获取，以达到最高分。我们的任务是开发一个自主的agent，通过至少三种AI技术来实现这一目标。
-1.状态空间复杂性：
-游戏状态包括当前可用的卡片、玩家拥有的宝石和贵族等信息。每个状态变化都可能导致大量的后续状态，需要有效的搜索和决策算法来处理。
-2.决策难题：
-代理需要在探索新动作和利用已知高价值动作之间进行平衡。动作选择不仅影响当前得分，还影响未来的策略和资源积累。
-3.不确定性和对抗性：
-对手的动作是不可预测的，对抗性决策增加了问题的复杂性。代理需要考虑对手可能的策略，并相应地调整自己的策略以最大化得分。
-4.计算效率：
-游戏状态空间巨大，纯粹的暴力搜索方法可能导致计算时间过长。需要结合启发式方法和高效的搜索算法来减少计算时间，提高决策效率。
-通过详细和系统的分析，我们确定了使用三种AI技术（如Reinforcement Learning、MCTS和盲目搜索算法）来处理这些问题，以开发一个高效的自主Splendor代理团队。
+The Splendor game involves complex decisions and strategies, requiring players to make optimal card purchases and gem acquisitions with limited resources to achieve the highest score. Our task is to develop an autonomous agent that achieves this goal through at least three AI technologies.
+1. State space complexity:
+The game state includes information such as currently available cards, gems and nobles owned by the player. Each state change may lead to a large number of subsequent states, requiring efficient search and decision-making algorithms to handle.
+2. Decision-making problems:
+Agents need to balance exploring new actions and exploiting known high-value actions. Action selection not only affects the current score, but also affects future strategies and resource accumulation.
+3. Uncertainty and confrontation:
+The opponent's actions are unpredictable, and adversarial decision-making increases the complexity of the problem. The agent needs to consider the possible strategies of its opponent and adjust its own strategy accordingly to maximize the score.
+4. Computational efficiency:
+The game state space is huge, and purely brute force search methods may result in too long computation times. Heuristic methods and efficient search algorithms need to be combined to reduce calculation time and improve decision-making efficiency.  
+
+Through detailed and systematic analysis, we identified three AI technologies (Reinforcement Learning, MCTS, and blind search algorithms) to use to deal with these problems to develop an efficient autonomous Splendor agent team.
 
 
 ## Team Members
