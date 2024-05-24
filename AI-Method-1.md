@@ -2,104 +2,115 @@
 ——
 
 # Justification Technique Selected
-盲搜索或启发式搜索算法  
-问题建模：将Splendor游戏建模为一个搜索问题，其中每个节点代表一个游戏状态，边代表一个动作。目标是通过搜索找到最优的动作序列，使得最终得分最高。以下这些设计决策和实现细节能够有效地在复杂的状态空间中找到较优的解，确保代理能够在合理的时间内做出决策。  
+Blind search or heuristic search algorithm
+Problem modeling: Model the Splendor game as a search problem, where each node represents a game state and the edge represents an action. The goal is to find the optimal action sequence through search so that the final score is the highest. The following design decisions and implementation details can effectively find optimal solutions in complex state spaces, ensuring that agents can make decisions within a reasonable time.  
 
-1.广度优先搜索：  
+1. Breadth-first search:
 
-设计决策：在状态空间较小时，使用广度优先搜索确保找到最优解。  
+Design decision: When the state space is small, use breadth-first search to ensure that the optimal solution is found.  
 
-实现细节：使用队列来存储待扩展的节点，每次从队列中取出一个节点，扩展其所有可能的后继节点，并将它们加入队列。  
+Implementation details: Use a queue to store nodes to be expanded, take one node from the queue at a time, expand all its possible successor nodes, and add them to the queue.  
 
-2.深度优先搜索：  
+2. Depth first search:
 
-设计决策：在状态空间较大时，使用深度优先搜索减少内存消耗。  
+Design Decision: Use depth-first search to reduce memory consumption when the state space is large.  
 
-实现细节：使用栈来存储待扩展的节点，每次从栈中取出一个节点，扩展其一个后继节点，并将新节点加入栈中。  
+Implementation details: Use a stack to store nodes to be expanded. Each time a node is taken out of the stack, one of its successor nodes is expanded, and the new node is added to the stack.  
 
-3.启发式搜索：  
+3. Heuristic search:
 
-设计决策：设计启发函数评估不同状态的优劣，从而指导搜索方向，提高搜索效率。  
+Design decision: The design heuristic function evaluates the pros and cons of different states to guide the search direction and improve search efficiency.  
 
-实现细节：根据游戏状态中的资源分布、玩家位置等因素，设计启发函数并在搜索过程中使用该函数对节点进行评估和排序。  
+Implementation details: Based on factors such as resource distribution and player position in the game state, design a heuristic function and use this function to evaluate and sort nodes during the search process.  
 
 
 # Advantages & Disadvantages 
-——优势  
+--Advantage  
 
-（1）简单易实现：  
+(1) Simple and easy to implement:
 
-盲搜索和启发式搜索算法概念简单，容易实现和调试。  
+Blind search and heuristic search algorithms are simple in concept and easy to implement and debug.  
 
-（2）确定性强：  
+(2) Strong certainty:
 
-这些算法能够提供确定性的搜索路径，特别是在小规模状态空间中能够找到最优解。  
+These algorithms can provide deterministic search paths, especially in small-scale state spaces, to find optimal solutions.  
 
-（3）启发式搜索效率高：  
+(3) Heuristic search efficiency is high:
 
-启发式函数能够有效地缩小搜索范围，提高搜索效率。  
+Heuristic functions can effectively narrow the search scope and improve search efficiency.  
 
-——劣势：  
+——Disadvantages:
 
-（1）状态空间大时效率低：  
+(1) The efficiency is low when the state space is large:
 
-在状态空间非常大的情况下，盲搜索效率低下，可能需要耗费大量计算资源和时间。  
+When the state space is very large, blind search is inefficient and may require a lot of computing resources and time.  
 
-（2）依赖启发式函数质量：  
+(2) Dependence on heuristic function quality:
 
-启发式搜索的效果高度依赖于启发式函数的设计质量。如果启发式函数不够准确，可能会导致次优解。  
+The effectiveness of heuristic search is highly dependent on the design quality of the heuristic function. If the heuristic function is not accurate enough, it may lead to suboptimal solutions.  
 
-（3）内存消耗大：  
+(3) Large memory consumption:
 
-特别是广度优先搜索，需要大量内存来存储所有待扩展的节点。  
+In particular, breadth-first search requires a large amount of memory to store all nodes to be expanded.
 
 
 # Solved Challanges
 
-（1）状态空间过大  
+--Advantage  
 
-问题：盲搜索在处理大状态空间时效率低下，可能导致搜索时间过长。 
+(1) Simple and easy to implement:
 
-解决方案：引入启发式搜索，通过设计有效的启发函数来缩小搜索范围。启发函数基于游戏状态中的资源分布和玩家位置等因素，优先探索更有可能达成目标的路径。  
+Blind search and heuristic search algorithms are simple in concept and easy to implement and debug.  
 
-分析：通过启发式函数，搜索算法能够更加聚焦于潜在的最优路径，显著减少了搜索时间和计算资源消耗。虽然启发式函数的设计需要结合领域知识，但其带来的效率提升是显著的。  
+(2) Strong certainty:
 
-（2）内存消耗大  
+These algorithms can provide deterministic search paths, especially in small-scale state spaces, to find optimal solutions.  
 
-问题：广度优先搜索需要存储大量节点，导致内存消耗大。  
+(3) Heuristic search efficiency is high:
 
-解决方案：在状态空间较大时，切换为深度优先搜索，减少内存消耗。深度优先搜索使用栈结构，只需存储当前路径上的节点，内存占用相对较小。  
+Heuristic functions can effectively narrow the search scope and improve search efficiency.  
 
-分析：深度优先搜索虽然在某些情况下可能找不到最优解，但通过结合启发式方法，能够在大多数情况下找到较优解，同时显著降低内存消耗。  
+——Disadvantages:
+
+(1) The efficiency is low when the state space is large:
+
+When the state space is very large, blind search is inefficient and may require a lot of computing resources and time.  
+
+(2) Dependence on heuristic function quality:
+
+The effectiveness of heuristic search is highly dependent on the design quality of the heuristic function. If the heuristic function is not accurate enough, it may lead to suboptimal solutions.  
+
+(3) Large memory consumption:
+
+In particular, breadth-first search requires a large amount of memory to store all nodes to be expanded.  
 
 
 # Future improvements
 
-（1）改进建议1：动态启发式函数  
+(1) Improvement suggestion 1: Dynamic heuristic function
 
-改进内容：目前的启发式函数是基于预定义规则的，未来可以考虑引入动态启发式函数，根据游戏进程实时调整启发式评估。  
+Improvement content: The current heuristic function is based on predefined rules. In the future, dynamic heuristic functions can be considered to adjust the heuristic evaluation in real time according to the game process.  
 
-实施计划：  
+Implementation Plan:  
 
-数据收集：收集游戏过程中各个状态下的实际表现数据，分析不同状态的特征和结果之间的关系。  
+Data collection: Collect actual performance data in each state during the game, and analyze the relationship between the characteristics and results of different states.  
 
-模型训练：使用收集的数据训练一个动态启发式模型，可以采用回归算法或者机器学习方法，如随机森林或神经网络。  
+Model training: Use the collected data to train a dynamic heuristic model, which can use regression algorithms or machine learning methods such as random forests or neural networks.  
 
-实时更新：在游戏过程中，根据当前状态和动态启发式模型的输出，实时更新启发式函数的评估值。  
+Real-time update: During the game, the evaluation value of the heuristic function is updated in real time based on the current state and the output of the dynamic heuristic model.  
 
-可行性：通过动态调整启发式函数，可以更精确地评估状态，提升搜索效率和决策质量。  
+Feasibility: By dynamically adjusting the heuristic function, the state can be evaluated more accurately, improving search efficiency and decision-making quality. 
 
-（2）改进建议2：组合搜索策略  
+(2) Improvement suggestion 2: Combined search strategy
 
-改进内容：结合不同的搜索策略，根据游戏状态动态选择最适合的搜索方法。  
+Improvement content: Combine different search strategies and dynamically select the most suitable search method according to the game status.  
 
-实施计划：  
+Implementation Plan:  
 
-策略集合：实现多种搜索策略，如广度优先搜索、深度优先搜索、A*搜索等。  
+Strategy collection: implements multiple search strategies, such as breadth-first search, depth-first search, A* search, etc.  
 
-策略选择机制：设计一个策略选择机制，根据当前状态的复杂度、剩余搜索时间等因素，动态选择最适合的搜索策略。  
+Strategy selection mechanism: Design a strategy selection mechanism to dynamically select the most suitable search strategy based on factors such as the complexity of the current state and the remaining search time.  
 
-集成实现：在搜索过程中集成不同策略，并实时监控和调整策略选择，确保搜索过程的高效性。  
+Integrated implementation: Integrate different strategies during the search process, and monitor and adjust strategy selection in real time to ensure the efficiency of the search process.  
 
-可行性：组合搜索策略能够在不同情况下灵活应对，提高整体搜索效率和决策准确性。  
-
+Feasibility: The combined search strategy can flexibly respond to different situations and improve overall search efficiency and decision-making accuracy.
