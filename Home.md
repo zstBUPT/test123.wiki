@@ -13,7 +13,7 @@ This Wiki can be used as external documentation to the project.
 4. [Conclusions and Reflections](Conclusions-and-Reflections)
 
 
-这个github仓库包含了我们在完成[COMP90054 AI Planning for Autonomy](https://handbook.unimelb.edu.au/subjects/comp90054)课程的代码文件，设计三种agent来解决Splendor游戏。
+:这个github仓库包含了我们在完成[COMP90054 AI Planning for Autonomy](https://handbook.unimelb.edu.au/subjects/comp90054)课程的代码文件，设计三种agent来解决Splendor游戏。
 
 Splendor游戏涉及复杂的决策和策略，要求玩家在有限的资源下进行最优的卡片购买和宝石获取，以达到最高分。我们的任务是开发一个自主的agent，通过至少三种AI技术来实现这一目标。
 1.状态空间复杂性：
